@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Environment
+.env
+
+# Results / data (user-generated, don't commit)
+results/
+blast_db/
+*.json
+
+# Node (if building frontend locally)
+node_modules/
+frontend/build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker volumes
+data/

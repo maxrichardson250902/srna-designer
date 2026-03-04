@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  srna-pipeline:
+    build: .
+    container_name: srna-designer
+    ports:
+      - "5000:5000"
+    environment:
+      - ENTREZ_EMAIL=${ENTREZ_EMAIL:-your-email@example.com}
+      - ENTREZ_API_KEY=${ENTREZ_API_KEY:-}
+      - RESULTS_DIR=/data/results
+      - BLAST_DB=${BLAST_DB:-}
+      - WORKERS=2
+      - PORT=5000
+    # Limit memory to leave headroom for the OS on a 16GB machine
+    deploy:
+      resources:
+        limits:
+          memory: 8G
+    volumes:
+      # Persist results and local BLAST databases across restarts
+      - srna-results:/data/results
+      - blast-databases:/data/blast_db
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  srna-results:
+  blast-databases:
+
+# ─────────────────────────────────────────────────────────────────
+# To run on the i9/32GB machine instead, use the override file:
+#   docker compose -f docker-compose.yml -f docker-compose.i9.yml up --build
+# ─────────────────────────────────────────────────────────────────

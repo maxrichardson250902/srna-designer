@@ -1,0 +1,16 @@
+# docker-compose.i9.yml
+# Override for the remote i9/32GB machine.
+# Usage: docker compose -f docker-compose.yml -f docker-compose.i9.yml up --build
+#
+# Or just copy this into docker-compose.yml on the remote machine.
+version: "3.9"
+
+services:
+  srna-pipeline:
+    environment:
+      - WORKERS=6
+      - INTARNA_THREADS=8
+    deploy:
+      resources:
+        limits:
+          memory: 24G
